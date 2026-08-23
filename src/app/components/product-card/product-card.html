@@ -1,10 +1,31 @@
 <div class="flex flex-wrap items-center justify-center gap-4">
-    <div class="bg-white rounded-2xl pb-4 overflow-hidden border border-gray-200 hover:-translate-y-1 transition duration-300">
+    <div appHighlight [ngStyle]="{ opacity: inStock ? 1 : 0.65 }"
+        class="bg-white rounded-2xl pb-4 overflow-hidden border border-gray-200 hover:-translate-y-1 transition duration-300">
         <img class="w-64 h-64 p-5 object-cover object-top" [src]="imageUrl" [alt]="productName">
         <div class="flex flex-col items-center px-4">
-            <p class="font-medium mt-3">{{ productName }}</p>
-            <p class="text-gray-500 text-sm">$ {{ price }}</p>
-            <p class="text-gray-400 text-xs">Total incl. delivery: $ {{ price + 50 }}</p>
+            <p class="font-medium mt-3">{{ productName | uppercase }}</p>
+
+            <p class="stock-badge" [ngClass]="{ 'available': inStock, 'out-of-stock': !inStock }">
+                {{ (inStock ? 'In Stock' : 'Out of Stock') | uppercase }}
+            </p>
+
+            <p class="text-gray-800 text-sm font-medium mt-2">{{ priceInLkr | currency:'LKR':'Rs. ':'1.0-0' }}</p>
+            <p class="text-gray-400 text-xs">Total incl. delivery: Rs. {{ totalInLkr | number:'1.0-0' }}</p>
+
+            <p class="text-gray-500 text-xs text-center mt-3 px-2">
+                @if (showFullDescription) {
+                    {{ description }}
+                } @else {
+                    {{ description | shortText:20 }}
+                }
+            </p>
+
+            @if (description.length > 20) {
+                <button (click)="toggleDescription()"
+                    class="text-xs text-indigo-500 hover:text-indigo-600 mt-1 cursor-pointer">
+                    {{ showFullDescription ? 'View less' : 'View more' }}
+                </button>
+            }
 
             @if (inStock) {
                 <div class="flex items-center gap-2 mt-4">
@@ -17,8 +38,6 @@
                         <span>Add to cart</span>
                     </button>
                 </div>
-            } @else {
-                <p class="text-sm text-red-500 font-medium mt-5">Out of Stock</p>
             }
         </div>
     </div>

@@ -1,8 +1,11 @@
+import { CurrencyPipe, DecimalPipe, NgClass, NgStyle, UpperCasePipe } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Highlight } from '../../directives/highlight';
+import { ShortTextPipe } from '../../pipes/short-text-pipe';
 
 @Component({
   selector: 'app-product-card',
-  imports: [],
+  imports: [NgClass, NgStyle, Highlight, UpperCasePipe, CurrencyPipe, DecimalPipe, ShortTextPipe],
   templateUrl: './product-card.html',
   styleUrl: './product-card.css',
 })
@@ -13,9 +16,28 @@ export class ProductCard {
   @Input() price: number = 0;
   @Input() imageUrl: string = '';
   @Input() inStock: boolean = true;
+  @Input() description: string = '';
+
+  // Module 04 — the store now prices in Sri Lankan rupees
+  readonly usdToLkr = 320;
+
+  // Is the full description showing, or the shortText version?
+  showFullDescription = false;
 
   // Send event up to the parent
   @Output() addToCart = new EventEmitter<{ name: string; qty: number }>();
+
+  get priceInLkr() {
+    return this.price * this.usdToLkr;
+  }
+
+  get totalInLkr() {
+    return (this.price + 50) * this.usdToLkr;
+  }
+
+  toggleDescription() {
+    this.showFullDescription = !this.showFullDescription;
+  }
 
   // qty comes straight from the #qtyInput element in the template
   notifyAddToCart(qty: string) {
