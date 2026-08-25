@@ -1,7 +1,5 @@
 <app-navbar
-  [cartCount]="cartCount()"
   (searchChange)="onSearchChange($event)" />
 
 <app-product-list
-  [searchTerm]="searchTerm()"
-  (addToCart)="onAddToCart($event)" />
+  [searchTerm]="searchTerm()" />

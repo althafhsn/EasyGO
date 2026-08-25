@@ -1,7 +1,8 @@
 import { CurrencyPipe, DecimalPipe, NgClass, NgStyle, UpperCasePipe } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { Highlight } from '../../directives/highlight';
 import { ShortTextPipe } from '../../pipes/short-text-pipe';
+import { ProductService } from '../../services/product-service';
 
 @Component({
   selector: 'app-product-card',
@@ -24,8 +25,8 @@ export class ProductCard {
   // Is the full description showing, or the shortText version?
   showFullDescription = false;
 
-  // Send event up to the parent
-  @Output() addToCart = new EventEmitter<{ name: string; qty: number }>();
+  // Module 05 - the card talks to the service directly, no @Output relay
+  constructor(private productService: ProductService) {}
 
   get priceInLkr() {
     return this.price * this.usdToLkr;
@@ -41,9 +42,6 @@ export class ProductCard {
 
   // qty comes straight from the #qtyInput element in the template
   notifyAddToCart(qty: string) {
-    this.addToCart.emit({
-      name: this.productName,
-      qty: Number(qty) || 1,
-    });
+    this.productService.addToCart(this.productName, Number(qty) || 1);
   }
 }
