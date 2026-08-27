@@ -1,9 +1,13 @@
 <div class="flex flex-wrap items-center justify-center gap-4">
     <div appHighlight [ngStyle]="{ opacity: inStock ? 1 : 0.65 }"
         class="bg-white rounded-2xl pb-4 overflow-hidden border border-gray-200 hover:-translate-y-1 transition duration-300">
-        <img class="w-64 h-64 p-5 object-cover object-top" [src]="imageUrl" [alt]="productName">
+        <a [routerLink]="['/products', productId]">
+            <img class="w-64 h-64 p-5 object-cover object-top" [src]="imageUrl" [alt]="productName">
+        </a>
         <div class="flex flex-col items-center px-4">
-            <p class="font-medium mt-3">{{ productName | uppercase }}</p>
+            <a [routerLink]="['/products', productId]" class="font-medium mt-3 hover:text-indigo-500 transition">
+                {{ productName | uppercase }}
+            </a>
 
             <p class="stock-badge" [ngClass]="{ 'available': inStock, 'out-of-stock': !inStock }">
                 {{ (inStock ? 'In Stock' : 'Out of Stock') | uppercase }}

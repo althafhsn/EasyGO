@@ -1,5 +1,6 @@
 import { DatePipe } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { ProductCard } from "../product-card/product-card";
 import { Product, ProductService } from '../../services/product-service';
 
@@ -11,23 +12,29 @@ import { Product, ProductService } from '../../services/product-service';
 })
 export class ProductList implements OnInit {
 
-  // Search text handed down from App (which got it from the Navbar)
-  @Input() searchTerm: string = '';
-
   readonly today = new Date();
 
   products: Product[] = [];
 
-  // Angular creates ProductService and hands it in - no "new" anywhere
-  constructor(private productService: ProductService) {}
+  // whatever is in the URL after ?category=
+  category = '';
+
+  constructor(
+    private route: ActivatedRoute,
+    private productService: ProductService,
+  ) {}
 
   ngOnInit() {
     this.products = this.productService.getProducts();
-    console.log('Product List initialized with', this.products.length, 'products');
+
+    // query parameters can change while this component stays on screen,
+    // so read them from the stream rather than from a snapshot
+    this.route.queryParamMap.subscribe((params) => {
+      this.category = params.get('category') ?? '';
+    });
   }
 
-  // The filtering logic lives in the service now
   get filteredProducts(): Product[] {
-    return this.productService.searchProducts(this.searchTerm);
+    return this.productService.filterProducts(this.category);
   }
 }

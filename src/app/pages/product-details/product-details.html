@@ -1,0 +1,36 @@
+<section class="max-w-4xl mx-auto py-12 px-6">
+    <a routerLink="/products" class="text-sm text-indigo-500 hover:text-indigo-600">&larr; Back to products</a>
+
+    @if (product) {
+        <div class="flex flex-col md:flex-row gap-10 mt-6">
+            <img class="w-72 h-72 p-5 object-cover object-top border border-gray-200 rounded-2xl"
+                [src]="product.imageUrl" [alt]="product.name">
+
+            <div class="flex-1">
+                <p class="text-xs text-gray-400">Product ID: {{ productId }} &middot; {{ product.category }}</p>
+                <h1 class="text-2xl font-semibold text-gray-800 mt-1">{{ product.name | uppercase }}</h1>
+
+                <p class="text-xl text-gray-800 mt-4">
+                    {{ product.price * usdToLkr | currency:'LKR':'Rs. ':'1.0-0' }}
+                </p>
+
+                <p class="text-gray-500 mt-4">{{ product.description }}</p>
+
+                @if (product.inStock) {
+                    <div class="flex items-center gap-2 mt-8">
+                        <input #qtyInput type="number" value="1" min="1" max="10"
+                            class="w-14 text-center text-sm border border-gray-200 rounded-full py-1 outline-none" />
+                        <button (click)="addToCart(qtyInput.value)"
+                            class="px-8 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full cursor-pointer">
+                            Add to cart
+                        </button>
+                    </div>
+                } @else {
+                    <p class="text-sm text-red-500 font-medium mt-8">Out of Stock</p>
+                }
+            </div>
+        </div>
+    } @else {
+        <p class="text-gray-500 mt-8">No product has id {{ productId }}.</p>
+    }
+</section>

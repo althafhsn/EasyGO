@@ -1,18 +1,20 @@
 import { CurrencyPipe, DecimalPipe, NgClass, NgStyle, UpperCasePipe } from '@angular/common';
 import { Component, Input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Highlight } from '../../directives/highlight';
 import { ShortTextPipe } from '../../pipes/short-text-pipe';
 import { ProductService } from '../../services/product-service';
 
 @Component({
   selector: 'app-product-card',
-  imports: [NgClass, NgStyle, Highlight, UpperCasePipe, CurrencyPipe, DecimalPipe, ShortTextPipe],
+  imports: [NgClass, NgStyle, Highlight, UpperCasePipe, CurrencyPipe, DecimalPipe, ShortTextPipe, RouterLink],
   templateUrl: './product-card.html',
   styleUrl: './product-card.css',
 })
 
 export class ProductCard {
 
+  @Input() productId: number = 0;
   @Input() productName: string = '';
   @Input() price: number = 0;
   @Input() imageUrl: string = '';

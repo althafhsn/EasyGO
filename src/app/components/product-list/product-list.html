@@ -1,8 +1,8 @@
 <!-- product-list.html -->
 <div class="flex flex-wrap items-baseline justify-between gap-2 mt-10 px-6 md:px-16 lg:px-24 xl:px-32">
   <h2 class="text-lg font-semibold text-gray-800">
-    @if (searchTerm) {
-      Results for "{{ searchTerm }}"
+    @if (category) {
+      {{ category }} phones
     } @else {
       All Products
     }
@@ -18,6 +18,7 @@
   @for (product of filteredProducts; track product.id) {
     <div class="flex justify-center">
       <app-product-card
+        [productId]="product.id"
         [productName]="product.name"
         [price]="product.price"
         [imageUrl]="product.imageUrl"
@@ -27,7 +28,7 @@
     </div>
   } @empty {
     <div class="col-span-full flex flex-col items-center justify-center text-center py-20 px-6">
-      <p class="text-base font-medium text-gray-700">No products match "{{ searchTerm }}"</p>
+      <p class="text-base font-medium text-gray-700">Nothing matches that search</p>
       <p class="text-sm text-gray-400 mt-1">Try a different name, like "Galaxy" or "iPhone".</p>
     </div>
   }

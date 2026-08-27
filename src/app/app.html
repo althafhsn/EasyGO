@@ -1,5 +1,4 @@
-<app-navbar
-  (searchChange)="onSearchChange($event)" />
+<app-navbar />
 
-<app-product-list
-  [searchTerm]="searchTerm()" />
+<!-- whichever component matches the current URL is rendered here -->
+<router-outlet />
