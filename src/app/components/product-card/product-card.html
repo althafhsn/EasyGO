@@ -2,7 +2,14 @@
     <div appHighlight [ngStyle]="{ opacity: inStock ? 1 : 0.65 }"
         class="bg-white rounded-2xl pb-4 overflow-hidden border border-gray-200 hover:-translate-y-1 transition duration-300">
         <a [routerLink]="['/products', productId]">
-            <img class="w-64 h-64 p-5 object-cover object-top" [src]="imageUrl" [alt]="productName">
+            @if (imageUrl && !imageFailed()) {
+                <img class="w-64 h-64 p-5 object-cover object-top" [src]="imageUrl" [alt]="productName"
+                    (error)="imageFailed.set(true)">
+            } @else {
+                <div class="w-64 h-64 p-5 flex items-center justify-center bg-gray-50 text-xs text-gray-400">
+                    No image
+                </div>
+            }
         </a>
         <div class="flex flex-col items-center px-4">
             <a [routerLink]="['/products', productId]" class="font-medium mt-3 hover:text-indigo-500 transition">

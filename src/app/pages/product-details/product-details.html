@@ -1,10 +1,18 @@
 <section class="max-w-4xl mx-auto py-12 px-6">
     <a routerLink="/products" class="text-sm text-indigo-500 hover:text-indigo-600">&larr; Back to products</a>
 
-    @if (product) {
+    @if (loading()) {
+        <p class="text-gray-400 mt-8">Loading…</p>
+    } @else if (product(); as product) {
         <div class="flex flex-col md:flex-row gap-10 mt-6">
-            <img class="w-72 h-72 p-5 object-cover object-top border border-gray-200 rounded-2xl"
-                [src]="product.imageUrl" [alt]="product.name">
+            @if (product.imageUrl && !imageFailed()) {
+                <img class="w-72 h-72 p-5 object-cover object-top border border-gray-200 rounded-2xl"
+                    [src]="product.imageUrl" [alt]="product.name" (error)="imageFailed.set(true)">
+            } @else {
+                <div class="w-72 h-72 flex items-center justify-center border border-gray-200 rounded-2xl bg-gray-50 text-sm text-gray-400">
+                    No image
+                </div>
+            }
 
             <div class="flex-1">
                 <p class="text-xs text-gray-400">Product ID: {{ productId }} &middot; {{ product.category }}</p>
@@ -31,6 +39,6 @@
             </div>
         </div>
     } @else {
-        <p class="text-gray-500 mt-8">No product has id {{ productId }}.</p>
+        <p class="text-gray-500 mt-8">Product {{ productId }} could not be loaded. It may have been deleted, or you may need to log in.</p>
     }
 </section>

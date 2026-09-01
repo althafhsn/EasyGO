@@ -1,10 +1,29 @@
-<section class="max-w-sm mx-auto text-center py-24 px-6">
-    <h1 class="text-2xl font-semibold text-gray-800">Sign in to EasyGO</h1>
-    <p class="text-sm text-gray-500 mt-3">
-        The cart is behind a route guard. There is no real login here - this button just flips the demo flag.
+<section class="max-w-sm mx-auto py-20 px-6">
+    <h1 class="text-2xl font-semibold text-gray-800 text-center">Sign in to EasyGO</h1>
+    <p class="text-sm text-gray-500 mt-3 text-center">
+        Use the email and password you registered with at unicomtic.runasp.net/students.
     </p>
-    <button (click)="onLogin()"
-        class="w-full mt-8 px-8 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full cursor-pointer">
-        Log in
-    </button>
+
+    @if (isLoggedIn) {
+        <p class="text-sm text-green-600 text-center mt-8">You are logged in.</p>
+        <button (click)="onLogout()"
+            class="w-full mt-4 px-8 py-2 border border-gray-300 hover:bg-gray-50 transition rounded-full cursor-pointer">
+            Log out
+        </button>
+    } @else {
+        <input type="email" placeholder="Email" [(ngModel)]="email"
+            class="w-full mt-8 px-4 py-2 border border-gray-300 rounded-full outline-none" />
+
+        <input type="password" placeholder="Password" [(ngModel)]="password"
+            class="w-full mt-3 px-4 py-2 border border-gray-300 rounded-full outline-none" />
+
+        @if (errorMessage()) {
+            <p class="text-sm text-red-500 mt-3">{{ errorMessage() }}</p>
+        }
+
+        <button (click)="onLogin()" [disabled]="loading()"
+            class="w-full mt-5 px-8 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full cursor-pointer disabled:opacity-60">
+            {{ loading() ? 'Signing in…' : 'Log in' }}
+        </button>
+    }
 </section>

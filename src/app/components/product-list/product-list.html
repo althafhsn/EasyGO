@@ -1,21 +1,30 @@
 <!-- product-list.html -->
 <div class="flex flex-wrap items-baseline justify-between gap-2 mt-10 px-6 md:px-16 lg:px-24 xl:px-32">
   <h2 class="text-lg font-semibold text-gray-800">
-    @if (category) {
-      {{ category }} phones
+    @if (category()) {
+      {{ category() }} phones
     } @else {
       All Products
     }
   </h2>
 
   <p class="text-sm text-gray-500">
-    Showing {{ filteredProducts.length }} of {{ products.length }} products
+    Showing {{ filteredProducts().length }} of {{ products().length }} products
     <span class="text-gray-400">· Prices updated {{ today | date:'mediumDate' }}</span>
   </p>
 </div>
 
+@if (loading()) {
+  <p class="text-center text-gray-400 py-20">Loading products…</p>
+} @else if (errorMessage()) {
+  <div class="flex flex-col items-center text-center py-20 px-6">
+    <p class="text-base font-medium text-red-500">{{ errorMessage() }}</p>
+    <a routerLink="/login" class="text-sm text-indigo-500 mt-2">Go to login</a>
+  </div>
+} @else {
+
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 w-full mt-8 px-6 md:px-16 lg:px-24 xl:px-32">
-  @for (product of filteredProducts; track product.id) {
+  @for (product of filteredProducts(); track product.id) {
     <div class="flex justify-center">
       <app-product-card
         [productId]="product.id"
@@ -33,3 +42,4 @@
     </div>
   }
 </div>
+}

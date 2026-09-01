@@ -1,5 +1,5 @@
 import { CurrencyPipe, DecimalPipe, NgClass, NgStyle, UpperCasePipe } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, Input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Highlight } from '../../directives/highlight';
 import { ShortTextPipe } from '../../pipes/short-text-pipe';
@@ -26,6 +26,9 @@ export class ProductCard {
 
   // Is the full description showing, or the shortText version?
   showFullDescription = false;
+
+  // API images are hosted elsewhere and can fail - show a placeholder if they do
+  imageFailed = signal(false);
 
   // Module 05 - the card talks to the service directly, no @Output relay
   constructor(private productService: ProductService) {}

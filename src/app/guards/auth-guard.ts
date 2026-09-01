@@ -1,21 +1,13 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-
-// Demo flag only - a real app asks a backend, not a variable in the browser
-let isLoggedIn = false;
-
-export function logIn() {
-  isLoggedIn = true;
-}
-
-export function logOut() {
-  isLoggedIn = false;
-}
+import { AuthService } from '../services/auth-service';
 
 export const authGuard: CanActivateFn = () => {
+  const auth = inject(AuthService);
   const router = inject(Router);
 
-  if (isLoggedIn) {
+  // Module 06 used a demo flag. Now it is a real token from the API.
+  if (auth.isLoggedIn()) {
     return true;
   }
 

@@ -1,7 +1,8 @@
 import { CurrencyPipe, UpperCasePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Product, ProductService } from '../../services/product-service';
+import { Product } from '../../models/product';
+import { ProductService } from '../../services/product-service';
 
 @Component({
   selector: 'app-product-details',
@@ -12,7 +13,11 @@ import { Product, ProductService } from '../../services/product-service';
 export class ProductDetails implements OnInit {
 
   productId = 0;
-  product: Product | undefined;
+  imageFailed = signal(false);
+
+  // filled when the response arrives, so both are signals
+  product = signal<Product | undefined>(undefined);
+  loading = signal(false);
 
   readonly usdToLkr = 320;
 
@@ -24,12 +29,18 @@ export class ProductDetails implements OnInit {
   ngOnInit() {
     // the :id typed in the URL arrives as text, so convert it
     this.productId = Number(this.route.snapshot.paramMap.get('id'));
-    this.product = this.productService.getProductById(this.productId);
+
+    this.loading.set(true);
+    this.productService.getProductById(this.productId).subscribe((product) => {
+      this.product.set(product);
+      this.loading.set(false);
+    });
   }
 
   addToCart(qty: string) {
-    if (this.product) {
-      this.productService.addToCart(this.product.name, Number(qty) || 1);
+    const product = this.product();
+    if (product) {
+      this.productService.addToCart(product.name, Number(qty) || 1);
     }
   }
 }
