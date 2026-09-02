@@ -1,0 +1,114 @@
+<section class="max-w-2xl mx-auto py-12 px-6">
+    <h1 class="text-2xl font-semibold text-gray-800">Checkout</h1>
+
+    @if (placedOrder()) {
+        <div class="mt-6 border border-green-200 bg-green-50 rounded-2xl p-5">
+            <p class="font-medium text-green-700">Order placed. Thank you!</p>
+            <p class="text-sm text-gray-600 mt-2">
+                We will contact {{ placedOrder().customer.name }} on {{ placedOrder().customer.phone }}.
+            </p>
+            <a routerLink="/products" class="inline-block text-sm text-indigo-500 mt-4">Keep shopping</a>
+        </div>
+    } @else {
+
+    <p class="text-sm text-gray-500 mt-1">{{ totalItems }} items in your cart.</p>
+
+    <form [formGroup]="checkoutForm" (ngSubmit)="placeOrder()" class="mt-6">
+
+        <!-- nested group: customer -->
+        <div formGroupName="customer" class="border border-gray-200 rounded-2xl p-5">
+            <h2 class="font-medium text-gray-700">Customer information</h2>
+
+            <label class="block text-sm text-gray-600 mt-4">Name</label>
+            <input formControlName="name" class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg outline-none" />
+            @if (customer.get('name')?.invalid && (customer.get('name')?.touched || submitted())) {
+                <small class="text-red-500">Name is required, and at least 3 characters.</small>
+            }
+
+            <label class="block text-sm text-gray-600 mt-4">Email</label>
+            <input formControlName="email" class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg outline-none" />
+            @if (customer.get('email')?.invalid && (customer.get('email')?.touched || submitted())) {
+                <small class="text-red-500">Enter a valid email address.</small>
+            }
+
+            <label class="block text-sm text-gray-600 mt-4">Confirm email</label>
+            <input formControlName="confirmEmail" class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg outline-none" />
+            @if (customer.errors?.['emailsMismatch'] && customer.get('confirmEmail')?.touched) {
+                <small class="text-red-500">The two email addresses do not match.</small>
+            }
+
+            <label class="block text-sm text-gray-600 mt-4">Phone</label>
+            <input formControlName="phone" class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg outline-none" />
+            @if (customer.get('phone')?.errors?.['phone'] && customer.get('phone')?.touched) {
+                <small class="text-red-500">Phone must be exactly 10 digits.</small>
+            }
+        </div>
+
+        <!-- nested group: address -->
+        <div formGroupName="address" class="border border-gray-200 rounded-2xl p-5 mt-5">
+            <h2 class="font-medium text-gray-700">Delivery address</h2>
+
+            <label class="block text-sm text-gray-600 mt-4">City</label>
+            <input formControlName="city" class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg outline-none" />
+
+            <label class="block text-sm text-gray-600 mt-4">Address</label>
+            <input formControlName="line1" class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg outline-none" />
+            @if (address.get('line1')?.errors?.['notBlank'] && address.get('line1')?.touched) {
+                <small class="text-red-500">An address of only spaces is not an address.</small>
+            }
+
+            <label class="block text-sm text-gray-600 mt-4">Postcode</label>
+            <input formControlName="postcode" class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg outline-none" />
+            @if (address.get('postcode')?.errors?.['pattern'] && address.get('postcode')?.touched) {
+                <small class="text-red-500">Postcode is 5 digits.</small>
+            }
+        </div>
+
+        <!-- the growable part -->
+        <div class="border border-gray-200 rounded-2xl p-5 mt-5" formArrayName="extraContacts">
+            <div class="flex items-center justify-between">
+                <h2 class="font-medium text-gray-700">Extra delivery contacts</h2>
+                <button type="button" (click)="addContact()"
+                    class="text-sm text-indigo-500 hover:text-indigo-600 cursor-pointer">+ Add contact</button>
+            </div>
+
+            @for (contact of extraContacts.controls; track contact) {
+                <div [formGroupName]="$index" class="flex items-end gap-2 mt-4">
+                    <div class="flex-1">
+                        <label class="block text-xs text-gray-500">Name</label>
+                        <input formControlName="name" class="w-full mt-1 px-3 py-2 border border-gray-300 rounded-lg outline-none" />
+                    </div>
+                    <div class="flex-1">
+                        <label class="block text-xs text-gray-500">Phone</label>
+                        <input formControlName="phone" class="w-full mt-1 px-3 py-2 border border-gray-300 rounded-lg outline-none" />
+                    </div>
+                    <button type="button" (click)="removeContact($index)"
+                        class="text-sm text-red-500 hover:text-red-600 cursor-pointer px-3 py-2">Remove</button>
+                </div>
+
+                @if (contact.invalid && (contact.touched || submitted())) {
+                    <small class="text-red-500">Every extra contact needs a name and a 10-digit phone.</small>
+                }
+            } @empty {
+                <p class="text-sm text-gray-400 mt-3">No extra contacts. Add one if someone else may receive the order.</p>
+            }
+        </div>
+
+        <label class="block text-sm text-gray-600 mt-5">Notes (optional)</label>
+        <input formControlName="notes" class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg outline-none" />
+
+        <button type="submit"
+            class="w-full mt-6 px-8 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full cursor-pointer">
+            Place order
+        </button>
+
+        <!-- what Angular is tracking, live -->
+        <div class="mt-5 text-xs text-gray-500 border border-gray-200 rounded-lg px-4 py-3">
+            <p>Form status: <span class="font-medium">{{ checkoutForm.status }}</span></p>
+            <p>valid: {{ checkoutForm.valid }} · touched: {{ checkoutForm.touched }} · dirty: {{ checkoutForm.dirty }}</p>
+            <p>extra contacts: {{ extraContacts.length }}</p>
+            <p>customer: {{ customer.status }} · address: {{ address.status }} · contacts: {{ extraContacts.status }}</p>
+        </div>
+    </form>
+    }
+</section>

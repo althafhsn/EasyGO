@@ -13,6 +13,10 @@
 
         <div class="flex items-center justify-between mt-6">
             <p class="text-sm text-gray-500">{{ totalItems }} items in total</p>
+            <a routerLink="/checkout"
+                class="text-sm px-6 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full">
+                Proceed to checkout
+            </a>
             <button (click)="clearCart()"
                 class="text-sm text-gray-500 border border-gray-200 hover:bg-gray-100 transition cursor-pointer px-5 py-1 rounded-full">
                 Clear cart

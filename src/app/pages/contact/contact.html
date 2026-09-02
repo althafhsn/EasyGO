@@ -1,0 +1,51 @@
+<section class="max-w-xl mx-auto py-14 px-6">
+    <h1 class="text-2xl font-semibold text-gray-800">Contact EasyGO</h1>
+    <p class="text-sm text-gray-500 mt-1">Ask us about a product and we will get back to you.</p>
+
+    @if (sent()) {
+        <p class="text-sm text-green-600 bg-green-50 border border-green-200 rounded-lg px-4 py-3 mt-6">
+            Thanks — your enquiry is on its way.
+        </p>
+    }
+
+    <!-- #contactForm gives us the NgForm Angular built behind the scenes -->
+    <form #contactForm="ngForm" (ngSubmit)="submitForm(contactForm)" class="mt-6">
+
+        <label class="block text-sm text-gray-600 mt-4">Name</label>
+        <input name="name" [(ngModel)]="enquiry.name" #name="ngModel" required minlength="3"
+            class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg outline-none" />
+        @if (name.invalid && name.touched) {
+            <small class="text-red-500">Name is required, and at least 3 characters.</small>
+        }
+
+        <label class="block text-sm text-gray-600 mt-4">Email</label>
+        <input name="email" type="email" [(ngModel)]="enquiry.email" #email="ngModel" required email
+            class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg outline-none" />
+        @if (email.invalid && email.touched) {
+            <small class="text-red-500">Enter a valid email address.</small>
+        }
+
+        <label class="block text-sm text-gray-600 mt-4">Phone</label>
+        <input name="phone" [(ngModel)]="enquiry.phone" #phone="ngModel" required pattern="[0-9]{10}"
+            class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg outline-none" />
+        @if (phone.invalid && phone.touched) {
+            <small class="text-red-500">Phone must be exactly 10 digits.</small>
+        }
+
+        <label class="block text-sm text-gray-600 mt-4">Message</label>
+        <textarea name="message" rows="4" [(ngModel)]="enquiry.message" #message="ngModel" required
+            class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg outline-none"></textarea>
+        @if (message.invalid && message.touched) {
+            <small class="text-red-500">Tell us what you need.</small>
+        }
+
+        <button type="submit" [disabled]="contactForm.invalid"
+            class="w-full mt-6 px-8 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+            Send enquiry
+        </button>
+
+        <p class="text-xs text-gray-400 mt-3">
+            Form valid: {{ contactForm.valid }} · touched: {{ contactForm.touched }}
+        </p>
+    </form>
+</section>
