@@ -6,7 +6,7 @@ import { Navbar } from "./components/navbar/navbar";
 
 @Component({
   selector: 'app-root',
-  imports: [ ProductList, Navbar],
+  imports: [ProductList, Navbar, RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

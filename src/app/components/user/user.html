@@ -1,0 +1,238 @@
+<!-- contact-form.html -->
+<!-- <div class="flex items-center justify-center px-4 py-12 min-h-[70vh]">
+    <div class="w-full max-w-lg bg-white rounded-2xl border border-gray-200 shadow-sm p-8">
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gray-100 mb-4">
+                <i class="fa-solid fa-envelope text-xl text-gray-600"></i>
+            </div>
+            <h2 class="text-2xl font-semibold text-gray-900">Contact Us</h2>
+            <p class="text-gray-500 text-sm mt-1">Have a question? Send us an enquiry and we'll get back to you.</p>
+        </div>
+
+        <form #contactForm="ngForm" (ngSubmit)="submitForm(contactForm)" class="flex flex-col gap-5" novalidate>
+
+            <div class="flex flex-col gap-1.5">
+                <label for="name" class="text-sm font-medium text-gray-700">Name</label>
+                <input
+                    id="name"
+                    type="text"
+                    name="name"
+                    [(ngModel)]="contact.name"
+                    #name="ngModel"
+                    required
+                    placeholder="Your full name"
+                    class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300 focus:border-gray-300 transition">
+                @if (name.invalid && name.touched) {
+                    <span class="text-xs text-red-500">Name is required.</span>
+                }
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+                <label for="email" class="text-sm font-medium text-gray-700">Email</label>
+                <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    [(ngModel)]="contact.email"
+                    #email="ngModel"
+                    required
+                    placeholder="you@example.com"
+                    class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300 focus:border-gray-300 transition">
+                @if (email.invalid && email.touched) {
+                    <span class="text-xs text-red-500">A valid email is required.</span>
+                }
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+                <label for="message" class="text-sm font-medium text-gray-700">Message</label>
+                <textarea
+                    id="message"
+                    name="message"
+                    [(ngModel)]="contact.message"
+                    #message="ngModel"
+                    required
+                    rows="4"
+                    placeholder="How can we help?"
+                    class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300 focus:border-gray-300 transition resize-none"></textarea>
+                @if (message.invalid && message.touched) {
+                    <span class="text-xs text-red-500">Message is required.</span>
+                }
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+                <label for="additionalInfo" class="text-sm font-medium text-gray-700">Additional Info</label>
+                <textarea
+                    id="additionalInfo"
+                    name="additionalInfo"
+                    [(ngModel)]="contact.additionalInfo"
+                    #additionalInfo="ngModel"
+
+                    rows="3"
+                    placeholder="Anything else we should know?"
+                    class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300 focus:border-gray-300 transition resize-none"></textarea>
+                @if (additionalInfo.invalid && additionalInfo.touched) {
+                    <span class="text-xs text-red-500">Additional info is required.</span>
+                }
+            </div>
+
+            <button
+                type="submit"
+                [disabled]="contactForm.pending"
+                class="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-gray-900 text-white text-sm font-medium px-6 py-2.5 hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Send Enquiry</span>
+            </button>
+        </form>
+    </div>
+</div> -->
+
+<div class="flex items-center justify-center px-4 py-12 min-h-[70vh]">
+    <div class="w-full max-w-lg bg-white rounded-2xl border border-gray-200 shadow-sm p-8">
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gray-100 mb-4">
+                <i class="fa-solid fa-bag-shopping text-xl text-gray-600"></i>
+            </div>
+            <h2 class="text-2xl font-semibold text-gray-900">Checkout Details</h2>
+            <p class="text-gray-500 text-sm mt-1">Enter your details to complete your order.</p>
+        </div>
+
+        <form [formGroup]="checkoutForm" (ngSubmit)="submitCheckoutForm()" class="flex flex-col gap-5">
+
+            <div class="flex flex-col gap-1.5">
+                <label for="checkoutName" class="text-sm font-medium text-gray-700">Name</label>
+                <input id="checkoutName" type="text" formControlName="name" placeholder="Your full name"
+                    class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300 focus:border-gray-300 transition">
+                @if (checkoutForm.get('name')?.invalid && checkoutForm.get('name')?.touched) {
+                    @if (checkoutForm.get('name')?.errors?.['required']) {
+                        <small class="text-xs text-red-500">Name is required.</small>
+                    } @else if (checkoutForm.get('name')?.errors?.['minlength']) {
+                        <small class="text-xs text-red-500">Name must be at least 3 characters.</small>
+                    }
+                }
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+                <label for="checkoutEmail" class="text-sm font-medium text-gray-700">Email</label>
+                <input id="checkoutEmail" type="email" formControlName="email" placeholder="you@example.com"
+                    class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300 focus:border-gray-300 transition">
+                @if (checkoutForm.get('email')?.invalid && checkoutForm.get('email')?.touched) {
+                    @if (checkoutForm.get('email')?.errors?.['required']) {
+                        <small class="text-xs text-red-500">Email is required.</small>
+                    } @else if (checkoutForm.get('email')?.errors?.['email']) {
+                        <small class="text-xs text-red-500">A valid email is required.</small>
+                    }
+                }
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+                <label for="checkoutPhone" class="text-sm font-medium text-gray-700">Phone</label>
+                <input id="checkoutPhone" type="tel" formControlName="phone" placeholder="Your phone number"
+                    class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300 focus:border-gray-300 transition">
+                @if (checkoutForm.get('phone')?.invalid && checkoutForm.get('phone')?.touched) {
+                    @if (checkoutForm.get('phone')?.errors?.['required']) {
+                        <small class="text-xs text-red-500">Phone number is required.</small>
+                    } @else if (checkoutForm.get('phone')?.errors?.['invalidPhone']) {
+                        <small class="text-xs text-red-500">Phone must be a valid 10-digit number.</small>
+                    }
+                }
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+                <label for="checkoutCity" class="text-sm font-medium text-gray-700">City</label>
+                <input id="checkoutCity" type="text" formControlName="city" placeholder="Your city"
+                    class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300 focus:border-gray-300 transition">
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+                <label for="checkoutAddress" class="text-sm font-medium text-gray-700">Address</label>
+                <textarea id="checkoutAddress" formControlName="address" rows="3" placeholder="Your full address"
+                    class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300 focus:border-gray-300 transition resize-none"></textarea>
+            </div>
+
+            <button type="submit" [disabled]="checkoutForm.invalid"
+                class="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-gray-900 text-white text-sm font-medium px-6 py-2.5 hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+                <i class="fa-solid fa-check"></i>
+                <span>Submit Checkout</span>
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- <div class="flex items-center justify-center px-4 py-12 min-h-[70vh]">
+    <div class="w-full max-w-lg bg-white rounded-2xl border border-gray-200 shadow-sm p-8">
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gray-100 mb-4">
+                <i class="fa-solid fa-envelope-open-text text-xl text-gray-600"></i>
+            </div>
+            <h2 class="text-2xl font-semibold text-gray-900">Newsletter Signup</h2>
+            <p class="text-gray-500 text-sm mt-1">Subscribe to get the latest updates straight to your inbox.</p>
+        </div>
+
+        <form (ngSubmit)="submitNewsletter()" class="flex flex-col gap-5">
+            <div class="flex flex-col gap-1.5">
+                <label for="newsletterEmail" class="text-sm font-medium text-gray-700">Email</label>
+                <input
+                    id="newsletterEmail"
+                    type="email"
+                    [formControl]="newsletterEmail"
+                    placeholder="you@example.com"
+                    class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300 focus:border-gray-300 transition">
+                @if (newsletterEmail.invalid && newsletterEmail.touched) {
+                    <span class="text-xs text-red-500">A valid email is required.</span>
+                }
+            </div>
+
+            <button
+                type="submit"
+                class="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-gray-900 text-white text-sm font-medium px-6 py-2.5 hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Subscribe</span>
+            </button>
+        </form>
+    </div>
+</div> -->
+<!-- 
+<div class="flex items-center justify-center px-4 py-12 min-h-[70vh]">
+    <div class="w-full max-w-lg bg-white rounded-2xl border border-gray-200 shadow-sm p-8">
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gray-100 mb-4">
+                <i class="fa-solid fa-phone text-xl text-gray-600"></i>
+            </div>
+            <h2 class="text-2xl font-semibold text-gray-900">Phone Numbers</h2>
+            <p class="text-gray-500 text-sm mt-1">Add or remove phone numbers.</p>
+        </div>
+
+        <form (ngSubmit)="submitPhoneNumbers()" class="flex flex-col gap-5">
+            @for (phone of phoneNumbers.controls; track $index) {
+                <div class="flex items-center gap-2">
+                    <input
+                        type="tel"
+                        [formControl]="phone"
+                        placeholder="Phone number"
+                        class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300 focus:border-gray-300 transition">
+                    <button
+                        type="button"
+                        (click)="removePhone($index)"
+                        class="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full text-gray-400 hover:text-red-500 hover:bg-red-50 transition cursor-pointer">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            }
+
+            <button
+                type="button"
+                (click)="addPhone()"
+                class="inline-flex items-center justify-center gap-2 rounded-full border border-gray-200 text-gray-700 text-sm font-medium px-6 py-2.5 hover:bg-gray-50 transition cursor-pointer">
+                <i class="fa-solid fa-plus"></i>
+                <span>Add Phone</span>
+            </button>
+
+            <button
+                type="submit"
+                class="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-gray-900 text-white text-sm font-medium px-6 py-2.5 hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+                <i class="fa-solid fa-check"></i>
+                <span>Submit</span>
+            </button>
+        </form>
+    </div>
+</div> -->

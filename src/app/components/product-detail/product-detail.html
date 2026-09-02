@@ -1,0 +1,22 @@
+@if (product(); as product) {
+  <div class="flex flex-col md:flex-row gap-10 w-full mt-10 px-6 md:px-16 lg:px-24 xl:px-32">
+    <img class="w-full md:w-80 h-80 object-cover object-top rounded-2xl border border-gray-200 p-5"
+         [src]="product.imageUrl" [alt]="product.name">
+
+    <div class="flex flex-col gap-3">
+      <h1 class="text-2xl font-medium">{{ product.name }}</h1>
+      <p class="text-xl text-gray-700">$ {{ product.price }}</p>
+      <p class="text-gray-500 leading-relaxed max-w-xl">{{ product.description }}</p>
+      <a routerLink="/products" class="mt-4 text-sm text-blue-600 hover:underline">&larr; Back to products</a>
+    </div>
+  </div>
+} @else if (notFound()) {
+  <div class="text-center text-gray-500 py-10">
+    <p>Product not found.</p>
+    <a routerLink="/products" class="text-blue-600 hover:underline">&larr; Back to products</a>
+  </div>
+} @else {
+  <div class="text-center text-gray-500 py-10">
+    <p>Loading...</p>
+  </div>
+}

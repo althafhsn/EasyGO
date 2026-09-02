@@ -5,6 +5,7 @@
     @for (product of filteredProducts(); track product.id) {
       <div class="flex justify-center">
         <app-product-card
+          [productId]="product.id"
           [productName]="product.name"
           [price]="product.price"
           [imageUrl]="product.imageUrl"

@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "name": "Galaxy S26 Ultra",
+    "price": 1200,
+    "description": "Samsung's flagship with a 200MP camera, Snapdragon 8 Elite Gen 2 chipset, and a built-in S Pen for note-taking on the go.",
+    "imageUrl": "https://mobile2000.com/cdn/shop/files/886b499224fc5a83d4cca532841ca4aa.png?v=1774445414&width=1780"
+  },
+  {
+    "id": 2,
+    "name": "Galaxy S26",
+    "price": 799,
+    "description": "The compact all-rounder in the S26 lineup, offering flagship performance and camera quality in a smaller, lighter body.",
+    "imageUrl": "https://images.samsung.com/is/image/samsung/p6pim/us/s2602/gallery/us-galaxy-s26-s947-sm-s947uzsexaa-550994863?$product-details-jpg$"
+  },
+  {
+    "id": 3,
+    "name": "Galaxy S26 Plus",
+    "price": 999,
+    "description": "A larger display and bigger battery than the base S26, striking a balance between the Ultra and standard models.",
+    "imageUrl": "https://get4lessghana.com/wp-content/uploads/2026/02/s26.png"
+  },
+  {
+    "id": 4,
+    "name": "Galaxy S25 Ultra",
+    "price": 1000,
+    "description": "Last year's Ultra flagship, still packing a titanium frame, 200MP camera, and S Pen support at a lower price point.",
+    "imageUrl": "https://images.samsung.com/is/image/samsung/p6pim/us/2501/gallery/us-galaxy-s25-s938-sm-s938uzsaxaa-544888025?$product-details-jpg$"
+  },
+  {
+    "id": 5,
+    "name": "iPhone 17 Pro Max",
+    "price": 1200,
+    "description": "Apple's top-tier iPhone with the A19 Pro chip, a titanium body, and the most advanced triple-camera system yet.",
+    "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0Ng3mmLavN5sA45canHOkOnxl-kjfhAfhh099PGnTPT62N94ctRCf_wc&s=10"
+  },
+  {
+    "id": 6,
+    "name": "iPhone 16 Pro Max",
+    "price": 1099,
+    "description": "A large-screen Pro iPhone with the A18 Pro chip, ProMotion display, and pro-grade video recording features.",
+    "imageUrl": "https://appleasia.lk/cdn/shop/files/iPhone-16-Pro-Max-Black-Titanium-1.png?v=1780579031"
+  },
+  {
+    "id": 7,
+    "name": "iPhone 15 Pro Max",
+    "price": 899,
+    "description": "Introduced the titanium design and USB-C, paired with a 5x periscope telephoto lens for pro photography.",
+    "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_S51kKdw_d94kf3sfTa4pCw2YFTA6z3zZlEynb3C7xA&s=10"
+  },
+  {
+    "id": 8,
+    "name": "iPhone 14 Pro Max",
+    "price": 1000,
+    "description": "Features the Dynamic Island, an always-on display, and a 48MP main camera in Apple's classic Pro Max form factor.",
+    "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVhsEQ-BT4SLiHAZ1ijCSMjhi6V9wfIirNAwEO6tOwdA&s=10"
+  }
+]
