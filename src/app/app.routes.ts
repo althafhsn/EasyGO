@@ -23,9 +23,19 @@ export const routes: Routes = [
                     .then(m => m.ProductList)
             },
             {
+                path: 'new',
+                loadComponent: () => import("./components/product-form/product-form")
+                    .then(m => m.ProductForm)
+            },
+            {
                 path: ':id',
                 loadComponent: () => import("./components/product-detail/product-detail")
                     .then(m => m.ProductDetail)
+            },
+            {
+                path: ':id/edit',
+                loadComponent: () => import("./components/product-form/product-form")
+                    .then(m => m.ProductForm)
             }
         ]
     },

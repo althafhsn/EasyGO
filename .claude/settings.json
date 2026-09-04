@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" https://unicomtic.runasp.net/base/api/products)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" https://unicomtic.runasp.net/api/products)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" https://unicomtic.runasp.net/base/api/Products)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" https://unicomtic.runasp.net/swagger/index.html)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" https://unicomtic.runasp.net/base/swagger/index.html)",
+      "Bash(curl -s https://unicomtic.runasp.net/swagger/v1/swagger.json -o /tmp/swagger.json)",
+      "Bash(curl -s https://unicomtic.runasp.net/swagger/index.html)",
+      "Bash(node -e ' *)",
+      "Bash(curl -s https://unicomtic.runasp.net/swagger/v1/swagger.json -o \"C:/Users/ALTHAF~1/AppData/Local/Temp/claude/d--TIC-Angular-Modules-EasyGO/23546359-209d-4c6b-9397-e9e8ae0a9ad1/scratchpad/swagger.json\")"
+    ]
+  }
+}

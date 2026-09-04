@@ -1,4 +1,5 @@
 import { Component, EventEmitter, OnChanges, OnDestroy, OnInit, Output, SimpleChanges, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { ProductCard } from "../product-card/product-card";
 import { Product } from '../../models/products/product.model';
 import { Subscription } from 'rxjs';
@@ -7,7 +8,7 @@ import { ProductService } from '../../services/product-service';
 
 @Component({
   selector: 'app-product-list',
-  imports: [ProductCard],
+  imports: [ProductCard, RouterLink],
   templateUrl: './product-list.html',
   styleUrl: './product-list.css',
 })
@@ -38,8 +39,8 @@ export class ProductList implements OnInit, OnChanges, OnDestroy {
   ) { }
 
   ngOnInit() {
-    this.productService.getProducts().subscribe((products) => {
-      this.products = products;
+    this.productService.getProducts().subscribe((p) => {
+      this.products = p;
       this.filteredProducts.set([...this.products]);
     });
 

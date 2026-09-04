@@ -7,7 +7,10 @@
       <h1 class="text-2xl font-medium">{{ product.name }}</h1>
       <p class="text-xl text-gray-700">$ {{ product.price }}</p>
       <p class="text-gray-500 leading-relaxed max-w-xl">{{ product.description }}</p>
-      <a routerLink="/products" class="mt-4 text-sm text-blue-600 hover:underline">&larr; Back to products</a>
+      <div class="flex items-center gap-4 mt-4">
+        <a routerLink="/products" class="text-sm text-blue-600 hover:underline">&larr; Back to products</a>
+        <a [routerLink]="['/products', product.id, 'edit']" class="text-sm text-blue-600 hover:underline">Edit product</a>
+      </div>
     </div>
   </div>
 } @else if (notFound()) {
